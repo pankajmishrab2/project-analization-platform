@@ -23,7 +23,8 @@ const StudentDashboard = ({ user, onLogout }) => {
   const fetchStudentProjects = async () => {
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch('http://localhost:5001/api/projects/student', {
+      const baseUrl = import.meta.env.VITE_API_URL;
+      const response = await fetch(`${baseUrl}/api/projects/student`, {
         headers: {
           'Authorization': `Bearer ${token}`
         }

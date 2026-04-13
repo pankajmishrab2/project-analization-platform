@@ -32,7 +32,8 @@ const ProfessionalDashboard = ({ user, onLogout }) => {
     try {
       const token = localStorage.getItem('token');
       const endpoint = user?.role === 'mentor' ? '/api/projects/mentor' : '/api/projects/student';
-      const response = await fetch(`http://localhost:5001${endpoint}`, {
+      const baseUrl = import.meta.env.VITE_API_URL;
+      const response = await fetch(`${baseUrl}${endpoint}`, {
         headers: {
           'Authorization': `Bearer ${token}`
         }
